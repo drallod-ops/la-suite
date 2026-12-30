@@ -44,6 +44,9 @@ a{color:var(--c1)}
 .pousse{margin-left:auto}
 .alerte{background:var(--c1);color:var(--encre);border-radius:12px;padding:12px 16px;margin-bottom:16px}
 .code{font-size:clamp(90px,20vw,240px);font-weight:800;letter-spacing:.08em;line-height:1;margin-right:-.08em}
+.entree{display:flex;gap:clamp(24px,5vw,80px);align-items:center;justify-content:center;flex-wrap:wrap;text-align:left}
+.entree .code{font-size:clamp(70px,13vw,190px)}
+.qr{background:#fff;border-radius:22px;padding:18px;width:min(48vh,80vw);flex:none}.qr svg{display:block;width:100%;height:auto}
 .noms{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:24px 0;min-height:54px}
 .noms button{font-size:24px;font-weight:800}
 .chanson{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--fond2)}
@@ -90,6 +93,7 @@ legend{padding:0 8px;font-weight:800}
 <div id="app"></div>
 
 <script src="questions.js"></script>
+<script src="qrcode.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
@@ -121,13 +125,14 @@ const classer = (joueurs, scores) => Object.entries(joueurs || {}).map(([id, j])
    ============================================================ */
 const moi = lire("joueur", null) || { id: uid(), nom: "", code: "" };
 let sig = "", refJ = null;
+const codeQr = (new URLSearchParams(location.search).get("code") || "").replace(/\D/g, "").slice(0, 4);
 
 function accueil(msg = "") {
   sig = "";
   vue(`<div class="centre etroit"><h1>La Suite !</h1>
     ${msg || erreurDb ? `<div class="alerte">${esc(msg || erreurDb)}</div>` : ""}
     <form onsubmit="rejoindre(event)">
-      <label>Code de la partie<input id="code" inputmode="numeric" maxlength="4" autocomplete="off" required style="font-size:36px;text-align:center;letter-spacing:.2em"></label>
+      <label>Code de la partie<input id="code" inputmode="numeric" maxlength="4" autocomplete="off" required value="${codeQr}" style="font-size:36px;text-align:center;letter-spacing:.2em"></label>
       <label>Votre pseudo<input id="nom" maxlength="18" required value="${esc(moi.nom)}"></label>
       <button class="fort" style="width:100%" ${db ? "" : "disabled"}>Rejoindre</button>
     </form>
@@ -369,9 +374,13 @@ function ecouter() { refA?.off(); refA = partie(G.code); refA.on("value", s => {
 function principal(txt, f) { G.action = f; return `<button class="fort pousse" id="go" onclick="G.action()">${txt}</button>`; }
 const plein = `<button onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()">Plein écran</button>`;
 
+const adresse = location.origin + location.pathname.replace(/index\.html$/, "");
+function qr(texte) { const q = qrcode(0, "M"); q.addData(texte); q.make(); return q.createSvgTag({ cellSize: 8, margin: 8, scalable: true }); }
+
 function salon() {
   G.phase = "salon";
-  vue(`<div class="centre"><h2>Allez sur ${esc(location.host + location.pathname.replace(/index\.html$/, ""))}</h2><p>et tapez le code</p><div class="code">${G.code}</div><div class="noms" id="noms"></div></div>
+  vue(`<div class="centre"><div class="entree"><div class="qr">${qr(adresse + "?code=" + G.code)}</div>
+      <div><h2>Scannez pour jouer</h2><p>ou allez sur <strong>${esc(adresse.replace(/^https?:\/\//, ""))}</strong><br>et tapez le code</p><div class="code">${G.code}</div></div></div><div class="noms" id="noms"></div></div>
     <div class="barre">${plein}<button onclick="terminer()">Annuler la partie</button>${principal(G.suivante ? "Continuer" : "Commencer", question)}</div>`);
   maj();
 }
@@ -466,7 +475,7 @@ addEventListener("beforeunload", e => { if (G && G.phase !== "fin") e.preventDef
 
 function route() {
   if (location.hash === "#animateur") { refJ?.off(); if (!G) preparation(); }
-  else if (moi.code && db) suivre(moi.code);
+  else if (moi.code && db && (!codeQr || codeQr === moi.code)) suivre(moi.code);
   else accueil();
 }
 addEventListener("hashchange", route);
