@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#35122b">
 <title>La Suite !</title>
 
 <script>
@@ -19,18 +20,39 @@ const CONFIG_FIREBASE = {
 /* ============================================================ */
 </script>
 
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Literata:opsz,wght@7..72,600&display=swap">
 <style>
-:root{--fond:#12343b;--fond2:#1b464f;--creme:#fff4dc;--encre:#10262b;--c0:#c8401c;--c1:#f2b134;--c2:#0d7a71;--c3:#b83c80;--ok:#7ddc8a}
+:root{--fond:#35122b;--fond2:#54233f;--trait:#7a3d58;--creme:#fff1d6;--encre:#33121f;--c0:#d0402a;--c1:#f6b63c;--c2:#0f7d70;--c3:#3d5fc4;--ok:#ffd36b}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;min-height:100dvh;background:var(--fond);color:var(--creme);font:500 18px/1.45 "Bricolage Grotesque",system-ui,sans-serif}
-#app{min-height:100vh;min-height:100dvh;padding:20px;max-width:1500px;margin:auto;display:flex;flex-direction:column}
+body{margin:0;min-height:100vh;min-height:100dvh;background:radial-gradient(90vw 60vh at 50% 108%,#b4552f 0,#7a2f3b 38%,transparent 75%) fixed,radial-gradient(70vw 45vh at 50% -12%,#6d2a4b,transparent 75%) fixed,var(--fond);color:var(--creme);font:500 18px/1.45 "Bricolage Grotesque",system-ui,sans-serif}
+#app{position:relative;min-height:100vh;min-height:100dvh;padding:58px 24px 20px;max-width:1500px;margin:auto;display:flex;flex-direction:column}
 h1,h2{font-weight:800;line-height:1.05;margin:0 0 .4em}
 h1{font-size:clamp(40px,7vw,84px)}h2{font-size:clamp(26px,4vw,48px)}
 p{margin:0 0 1em}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;border:0;border-radius:12px;padding:12px 20px;background:var(--fond2);color:var(--creme);min-height:46px}
-button.fort{background:var(--creme);color:var(--encre);font-weight:800}
+button{transition:transform .12s,filter .12s}button:hover:not(:disabled){filter:brightness(1.1)}button:active:not(:disabled){transform:scale(.97)}
+button.fort{background:var(--c1);color:var(--encre);font-weight:800;padding:14px 26px;font-size:20px;border-radius:999px;box-shadow:0 6px 26px #f6b63c55}
+button.discret{background:none;border:1px solid var(--trait);border-radius:999px;min-height:40px;padding:7px 16px;font-size:16px}
+.guirlande{position:fixed;inset:0 0 auto;height:56px;pointer-events:none;z-index:1}
+.guirlande svg{position:absolute;width:100%;height:30px;left:0;top:0}
+.guirlande i{position:absolute;width:11px;height:15px;margin-left:-5px;border-radius:50% 50% 55% 55%;background:var(--l);box-shadow:0 0 16px 4px color-mix(in srgb,var(--l) 65%,transparent);animation:lueur 3.2s ease-in-out infinite alternate}
+@keyframes lueur{from{opacity:.55}to{opacity:1}}
+.tel~.guirlande{display:none}#app.tel{padding-top:14px;padding-left:16px;padding-right:16px}
+dialog{border:0;border-radius:26px;background:var(--creme);color:var(--encre);padding:30px;max-width:440px;width:calc(100vw - 32px);text-align:center;box-shadow:0 20px 80px #000a}
+dialog::backdrop{background:#1d0817cc}
+dialog h2{font-size:30px}dialog button{width:100%;margin-top:10px;background:#ecd5b4;color:var(--encre)}
+.confettis{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:2}
+.confettis i{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;animation:tombe linear both}
+@keyframes tombe{to{transform:translateY(110vh) rotate(720deg)}}
+.podium{display:flex;gap:16px;align-items:flex-end;justify-content:center;margin:0 auto 18px;max-width:900px}
+.podium div{flex:1;border-radius:22px 22px 8px 8px;padding:14px 10px;background:var(--fond2);display:flex;flex-direction:column;justify-content:flex-end;font-weight:800;font-size:clamp(17px,2.2vw,30px);overflow-wrap:anywhere;line-height:1.15}
+.podium b{font-size:1.9em;line-height:1}.podium span{font-size:.75em;margin-top:.2em}
+.podium .p1{min-height:34vh;background:var(--c1);color:var(--encre);box-shadow:0 0 60px #f6b63c66}.podium .p2{min-height:26vh;background:#e9cfae;color:var(--encre)}.podium .p3{min-height:20vh;background:#c9714a;color:var(--encre)}
+.palier{text-align:center;margin:10px auto 0;padding:8px 22px;border-radius:999px;background:var(--fond2);font-size:clamp(17px,1.7vw,24px)}.palier.monte{background:var(--c1);color:var(--encre)}
+.suite{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;max-width:900px;margin:auto}
+.prep{display:grid;grid-template-columns:3fr 2fr;gap:0 56px;align-items:start}@media(max-width:800px){.prep{grid-template-columns:1fr}}
+.suite .rang,.suite .rang:first-child{margin:0;font-size:clamp(16px,1.7vw,22px);background:var(--fond2);color:var(--creme)}
 button:disabled{opacity:.45;cursor:default}
 button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--c1);outline-offset:2px}
 input,select{width:100%;background:#fff;color:var(--encre);border:0;border-radius:10px;padding:11px 12px;font-size:17px}
@@ -49,24 +71,25 @@ a{color:var(--c1)}
 .qr{background:#fff;border-radius:22px;padding:18px;width:min(48vh,80vw);flex:none}.qr svg{display:block;width:100%;height:auto}
 .noms{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:24px 0;min-height:54px}
 .noms button{font-size:24px;font-weight:800}
-.chanson{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--fond2)}
+.chanson{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--trait)}
 .chanson .t{flex:1;min-width:0}.chanson small{opacity:.8;display:block}
 .chanson button{padding:8px 13px}
 .grille2{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
 .grille4{display:grid;grid-template-columns:repeat(4,1fr);gap:0 18px}
-fieldset{border:1px solid #3b6a73;border-radius:14px;margin:0 0 18px;padding:14px 16px 4px}
+fieldset{border:1px solid var(--trait);border-radius:14px;margin:0 0 18px;padding:14px 16px 4px}
 legend{padding:0 8px;font-weight:800}
 .choix{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:auto 0}
-.ch{border-radius:16px;padding:26px 24px;font-size:clamp(22px,2.7vw,42px);font-weight:800;line-height:1.2;color:#fff;display:flex;gap:18px;align-items:center;text-align:left;min-height:min(130px,14vh);overflow-wrap:anywhere}
+.ch{box-shadow:inset 0 -5px 0 #0002,0 8px 24px #0003;border-radius:22px;padding:26px 24px;font-size:clamp(22px,2.7vw,42px);font-weight:800;line-height:1.2;color:#fff;display:flex;gap:18px;align-items:center;text-align:left;min-height:min(130px,14vh);overflow-wrap:anywhere}
 .ch i{font-style:normal;flex:none}.ch b{margin-left:auto}
 .k0{background:var(--c0)}.k1{background:var(--c1);color:var(--encre)}.k2{background:var(--c2)}.k3{background:var(--c3)}
-.perdu{opacity:.25}.gagne{outline:6px solid var(--creme)}
-.bulle{background:var(--creme);color:var(--encre);border-radius:26px;padding:clamp(18px,3vw,36px);margin:16px auto;max-width:1150px;width:100%;font-size:clamp(22px,min(3vw,4.6vh),44px);font-weight:800;line-height:1.3;text-align:center;text-wrap:balance}
+.perdu{opacity:.32;box-shadow:none}.gagne{outline:6px solid var(--creme)}
+.bulle{position:relative;font-family:"Literata",Georgia,serif;box-shadow:0 14px 50px #0005;background:var(--creme);color:var(--encre);border-radius:34px;padding:clamp(18px,3vw,36px);margin:16px auto;max-width:1150px;width:100%;font-size:clamp(22px,min(3vw,4.6vh),44px);font-weight:600;line-height:1.35;text-align:center;text-wrap:balance}
+.bulle:after{content:"";position:absolute;left:56px;bottom:-17px;width:34px;height:18px;background:inherit;clip-path:polygon(0 0,100% 0,12% 100%)}.tel .bulle:after,.sans-queue .bulle:after{display:none}
 .tel .bulle{font-size:18px;padding:14px 16px;margin:0 0 4px;border-radius:16px;font-weight:500}
 .bulle u{display:inline-block;min-width:3.2em;height:1.05em;vertical-align:-.2em;border-radius:.55em;background:var(--c1);text-decoration:none}
 .bulle mark{background:var(--c1);color:inherit;border-radius:.4em;padding:0 .25em}
-.bulle small{display:block;font-size:.55em;font-weight:500;margin-top:.7em}
-.compte{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--fond2);max-width:700px}
+.bulle small{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:.55em;font-weight:500;margin-top:.7em}
+.compte{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--trait);max-width:700px}
 .compte .t{flex:1}.compte small{display:block;opacity:.8}.compte output{font-size:28px;font-weight:800;min-width:2ch;text-align:center}
 .compte button{padding:0;width:48px;font-size:24px}
 .temps{height:14px;border-radius:7px;background:var(--fond2);overflow:hidden;margin:14px 0}
@@ -86,11 +109,13 @@ legend{padding:0 8px;font-weight:800}
 .enorme{font-size:clamp(48px,14vw,110px);font-weight:800;line-height:1.05}
 .bas{margin-top:auto;padding-top:20px}
 @media(max-width:700px){.grille2,.grille4{grid-template-columns:1fr 1fr}.chanson{flex-wrap:wrap}.chanson .t{flex-basis:100%}}
-@media(prefers-reduced-motion:reduce){.onde s{animation:none}}
+@media(prefers-reduced-motion:reduce){.onde s,.guirlande i{animation:none}.confettis{display:none}}
 </style>
 </head>
 <body>
 <div id="app"></div>
+<div class="guirlande" aria-hidden="true"></div>
+<dialog id="dlg"></dialog>
 
 <script src="questions.js"></script>
 <script src="qrcode.js"></script>
@@ -107,7 +132,22 @@ const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(
 const melange = t => { t = [...t]; for (let i = t.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [t[i], t[j]] = [t[j], t[i]]; } return t; };
 const FORMES = ["▲", "●", "■", "★"];
 const CLASSEMENT_TOUS_LES = 5;
+(() => { // guirlande : 5 arches, 4 ampoules par arche
+  const c = ["#ffd36b", "#ff8a5c", "#ffe9b8", "#ff6f6f", "#8fd6b4"]; let d = "M0 4", h = "";
+  for (let a = 0; a < 5; a++) { d += ` Q${a * 20 + 10} 44 ${a * 20 + 20} 4`;
+    for (let b = 0; b < 4; b++) { const t = (b + .5) / 4, y = 4 + 80 * t * (1 - t); h += `<i style="left:${(a + t) * 20}%;top:${y * .75}px;--l:${c[(a * 4 + b) % 5]};animation-delay:-${(a * 7 + b * 5) % 6}s"></i>`; } }
+  document.querySelector(".guirlande").innerHTML = `<svg viewBox="0 0 100 40" preserveAspectRatio="none"><path d="${d}" fill="none" stroke="#1d0817" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>${h}`;
+})();
+const confettis = (n = 60) => `<div class="confettis" aria-hidden="true">${Array.from({ length: n }, () => `<i style="left:${Math.random() * 100}%;background:var(--c${Math.floor(Math.random() * 4)});animation-duration:${2.5 + Math.random() * 2.5}s;animation-delay:${Math.random() * 1.2}s"></i>`).join("")}</div>`;
+/* Fenêtre de choix : boutons = [[texte, action, principal]] */
+function demander(titre, texte, boutons) {
+  const d = $("#dlg");
+  d.innerHTML = `<h2>${esc(titre)}</h2>${texte ? `<p>${esc(texte)}</p>` : ""}${boutons.map(([t, , f], i) => `<button data-i="${i}" class="${f ? "fort" : ""}">${esc(t)}</button>`).join("")}`;
+  d.querySelectorAll("button").forEach(b => b.onclick = () => { d.close(); boutons[b.dataset.i][1]?.(); });
+  if (!d.open) d.showModal();
+}
 const TROU = "_____";
+const NIVEAUX = ["Tranquille", "Corsé", "Difficile", "Redoutable"];
 const bulle = (t, mot, ref) => t ? `<div class="bulle">${esc(t).replace(TROU, mot ? `<mark>${esc(mot)}</mark>` : "<u></u>")}${ref ? `<small>${esc(ref)}</small>` : ""}</div>` : "";
 
 /* ---------- Connexion Firebase ---------- */
@@ -157,6 +197,11 @@ function suivre(code) {
   refJ.on("value", s => afficherJoueur(s.val()), err => accueil("Connexion perdue : " + err.message));
 }
 function quitter(msg) { refJ?.off(); refJ = null; moi.code = ""; ecrire("joueur", moi); accueil(msg); }
+function quitterJoueur() {
+  demander("Quitter la partie ?", "Vous pourrez revenir avec le même code, vos points sont gardés.", [
+    ["Rester", null, true],
+    ["Quitter", () => { const ref = partie(moi.code).child("joueurs/" + moi.id); refJ?.off(); ref.remove().catch(() => {}); quitter("Vous avez quitté la partie."); }]]);
+}
 function afficherJoueur(p) {
   if (!p?.etat) return quitter("La partie est terminée.");
   if (!p.joueurs?.[moi.id]) return quitter("Vous avez été retiré de la partie.");
@@ -164,9 +209,9 @@ function afficherJoueur(p) {
   const s = [e.phase, e.n, rep?.c, e.phase === "resultat" ? sc?.pts : ""].join("|");
   if (s === sig) return; sig = s;
   const rangs = classer(p.joueurs, p.scores), rang = rangs.findIndex(r => r.id === moi.id) + 1;
-  const pied = `<div class="bas barre"><span>${esc(moi.nom)}</span><strong class="pousse">${sc?.pts || 0} pts</strong></div>`;
+  const pied = `<div class="bas barre"><span>${esc(moi.nom)}</span><strong>${sc?.pts || 0} pts</strong><button class="discret pousse" onclick="quitterJoueur()">Quitter</button></div>`;
   const onde = `<div class="onde"><s></s><s></s><s></s><s></s><s></s></div>`;
-  if (e.phase === "salon") vue(`<div class="centre"><h2>Vous êtes dans la partie, ${esc(moi.nom)}</h2><p>Regardez le grand écran, ça va commencer.</p></div>`);
+  if (e.phase === "salon") vue(`<div class="centre"><h2>Vous êtes dans la partie, ${esc(moi.nom)}</h2><p>Regardez le grand écran, ça va commencer.</p></div>${pied}`);
   else if (e.phase === "musique") vue(`<div class="centre">${e.texte ? `<p>${esc(e.consigne)}</p>${bulle(e.texte)}` : `<h2>Écoutez bien…</h2>${onde}`}<p style="margin-top:20px">Question ${e.n + 1} sur ${e.total}</p></div>${pied}`);
   else if (e.phase === "question" && rep == null) vue(`${e.texte ? `<p style="margin:0 0 6px">${esc(e.consigne)}</p>${bulle(e.texte)}` : "<h2>La suite, c'est…</h2>"}
       <div class="temps"><div style="animation:vide ${e.duree}s linear forwards"></div></div>
@@ -174,10 +219,10 @@ function afficherJoueur(p) {
   else if (e.phase === "question") vue(`<div class="centre"><div class="enorme">${FORMES[rep.c]}</div><h2>Réponse envoyée</h2><p>On attend les autres.</p></div>${pied}`);
   else if (e.phase === "resultat") {
     const bon = rep && rep.c === e.bonne;
-    vue(`<div class="centre"><div class="enorme" style="color:${bon ? "var(--ok)" : "var(--c1)"}">${bon ? "Bravo !" : rep ? "Raté" : "Trop tard"}</div>
+    vue(`${bon ? confettis(40) : ""}<div class="centre"><div class="enorme" style="color:${bon ? "var(--ok)" : "var(--c1)"}">${bon ? "Bravo !" : rep ? "Raté" : "Trop tard"}</div>
       ${bon ? `<h2>+${sc?.gain || 0} points</h2>` : `<p>La bonne réponse :<br><strong>${esc(e.choix[e.bonne])}</strong></p>`}<p>Vous êtes ${rang === 1 ? "1er" : rang + "e"}</p></div>${pied}`);
   }
-  else vue(`<div class="centre"><p>${e.phase === "fin" ? "Classement final" : "Classement"}</p><div class="enorme">${rang === 1 ? "1er" : rang + "e"}</div><h2>${sc?.pts || 0} points</h2></div>`);
+  else vue(`<div class="centre"><p>${e.phase === "fin" ? "Classement final" : "Classement"}</p><div class="enorme">${rang === 1 ? "1er" : rang + "e"}</div><h2>${sc?.pts || 0} points</h2></div>${e.phase === "fin" ? (rang <= 3 ? confettis() : "") : pied}`);
 }
 async function repondre(n, c) {
   document.querySelectorAll(".ch").forEach(b => b.disabled = true);
@@ -189,7 +234,7 @@ async function repondre(n, c) {
    CÔTÉ ANIMATEUR : préparation
    ============================================================ */
 let chansons = lire("chansons", []);
-let regl = { source: "yt", duree: 20, mot: 8, ref: 4, quiz: 8, ...lire("reglages", {}) };
+let regl = { source: "yt", duree: 20, mot: 8, ref: 4, quiz: 8, niveau: 1, ...lire("reglages", {}) };
 
 /* ---------- Tirage : on évite ce qui est déjà sorti aux parties précédentes ---------- */
 const GENRES = {
@@ -200,16 +245,26 @@ const GENRES = {
   quiz: { nom: "Questions sur la Bible", aide: "Personnages, récits, chiffres", banque: QUIZ, cle: v => "q" + v[0],
     faire: ([q, vrai, pieges, ref]) => ({ consigne: "Question", texte: q, vrai, p: pieges, ref }) }
 };
-function tirer() {
-  let vus = lire("vus", []); const liste = [], versets = new Set();
-  for (const [g, genre] of Object.entries(GENRES)) {
-    const libre = v => g === "quiz" || !versets.has(v[0]);
-    let choix = melange(genre.banque.filter(v => libre(v) && !vus.includes(genre.cle(v))));
-    if (choix.length < regl[g]) { vus = vus.filter(k => k[0] !== g[0]); choix = [...choix, ...melange(genre.banque.filter(v => libre(v) && !choix.includes(v)))]; }
-    for (const v of choix.slice(0, regl[g])) { vus.push(genre.cle(v)); if (g !== "quiz") versets.add(v[0]); const { p, ...q } = genre.faire(v); liste.push({ ...q, p1: p[0], p2: p[1], p3: p[2] }); }
-  }
-  ecrire("vus", vus);
-  return melange([...liste, ...chansons.filter(prete)]);
+/* Le déroulé fixe l'ordre des genres ; la question elle-même est piochée au dernier moment, au niveau du groupe */
+const tirer = () => melange([...Object.keys(GENRES).flatMap(g => Array.from({ length: regl[g] }, () => ({ g }))), ...chansons.filter(prete)]);
+function piocher(g, niveau) {
+  const { banque, cle, faire } = GENRES[g], niv = v => v[v.length - 1], vus = lire("vus", []);
+  const libres = banque.filter(v => !G.sortis.includes(v[0]));
+  const ordre = [1, 2, 3, 4].sort((x, y) => Math.abs(x - niveau) - Math.abs(y - niveau) || y - x);
+  let choix = [];
+  for (const n of ordre) { const l = libres.filter(v => niv(v) === n); const neufs = l.filter(v => !vus.includes(cle(v))); choix = neufs.length ? neufs : l; if (choix.length) break; }
+  const v = melange(choix)[0]; G.sortis.push(v[0]);
+  ecrire("vus", [...vus.filter(k => k !== cle(v)), cle(v)]);
+  const { p, ...q } = faire(v); return { ...q, p1: p[0], p2: p[1], p3: p[2], niveau: niv(v) };
+}
+/* Montée de niveau, toutes les 5 questions : 90 % des joueurs ont au moins 4 bonnes réponses sur 5,
+   ou bien le groupe entier atteint 80 % de bonnes réponses. */
+function bilanNiveau() {
+  const js = Object.keys(G.p.joueurs || {}).map(id => G.bloc[id]).filter(b => b?.n);
+  const forts = js.filter(b => b.ok / b.n >= .8).length, taux = js.reduce((t, b) => t + b.ok, 0) / (js.reduce((t, b) => t + b.n, 0) || 1);
+  const monte = js.length > 0 && G.niveau < 4 && (forts >= Math.round(js.length * .9) || taux >= .8);
+  if (monte) G.niveau++;
+  G.bloc = {}; G.bilan = { monte, taux: Math.round(taux * 100) };
 }
 function regler(g, d) { regl[g] = Math.max(0, Math.min(25, regl[g] + d)); sauver(); preparation(); }
 const sauver = () => { ecrire("chansons", chansons); ecrire("reglages", regl); };
@@ -230,11 +285,12 @@ function preparation(msg = "") {
   const nc = chansons.filter(prete).length, n = regl.mot + regl.ref + regl.quiz + nc, enCours = lire("partie", null);
   vue(`<h2>Préparer la partie</h2>
     ${msg || erreurDb ? `<div class="alerte">${esc(msg || erreurDb)}</div>` : ""}
-    ${Object.entries(GENRES).map(([g, x]) => `<div class="compte"><div class="t"><strong>${x.nom}</strong><small>${x.aide}</small></div>
+    <div class="prep"><div>${Object.entries(GENRES).map(([g, x]) => `<div class="compte"><div class="t"><strong>${x.nom}</strong><small>${x.aide}</small></div>
       <button onclick="regler('${g}',-1)" aria-label="Moins : ${x.nom}">−</button><output>${regl[g]}</output><button onclick="regler('${g}',1)" aria-label="Plus : ${x.nom}">+</button></div>`).join("")}
-    <div class="compte"><div class="t"><strong>Chansons</strong><small>${nc ? nc + " dans la partie" : "Facultatif, aucune pour l'instant"}</small></div><button style="width:auto;padding:0 18px;font-size:18px" onclick="pageChansons()">Gérer</button></div>
-    <label style="max-width:340px;margin-top:20px">Temps pour répondre<select onchange="regl.duree=+this.value;sauver()">${[10, 15, 20, 30, 45].map(d => `<option value="${d}" ${d === regl.duree ? "selected" : ""}>${d} secondes</option>`).join("")}</select></label>
-    <p style="opacity:.8">Les questions sont tirées au hasard : l'animateur peut jouer aussi, avec son téléphone.</p>
+    <div class="compte"><div class="t"><strong>Chansons</strong><small>${nc ? nc + " dans la partie" : "Facultatif, aucune pour l'instant"}</small></div><button style="width:auto;padding:0 18px;font-size:18px" onclick="pageChansons()">Gérer</button></div></div>
+    <div><label style="margin-top:12px">Temps pour répondre<select onchange="regl.duree=+this.value;sauver()">${[10, 15, 20, 30, 45].map(d => `<option value="${d}" ${d === regl.duree ? "selected" : ""}>${d} secondes</option>`).join("")}</select></label>
+    <label>Niveau de départ<select onchange="regl.niveau=+this.value;sauver()">${NIVEAUX.map((x, i) => `<option value="${i + 1}" ${i + 1 === regl.niveau ? "selected" : ""}>${i + 1} · ${x}</option>`).join("")}</select></label>
+    <p style="opacity:.8">Toutes les 5 questions, le niveau monte si le groupe s'en sort bien. Les questions sont tirées au hasard : l'animateur peut jouer aussi, avec son téléphone.</p></div></div>
     <div class="barre bas"><button class="fort" onclick="creer()" ${n && db ? "" : "disabled"}>Ouvrir la partie (${n} question${n > 1 ? "s" : ""})</button>
       ${enCours && db ? `<button onclick="reprendre()">Reprendre la partie ${enCours.code}</button>` : ""}
       <a class="pousse" href="#">Retour à l'écran joueur</a></div>`);
@@ -351,13 +407,13 @@ async function jouer(c, src, fini, souci, fichier) {
    CÔTÉ ANIMATEUR : la partie
    ============================================================ */
 let G = null, refA = null, minuteur = null;
-const memoriser = () => ecrire("partie", { code: G.code, liste: G.liste, suivante: G.suivante, scores: G.scores });
+const memoriser = () => ecrire("partie", { code: G.code, liste: G.liste, suivante: G.suivante, scores: G.scores, niveau: G.niveau, bloc: G.bloc, sortis: G.sortis });
 const alerteReseau = e => alert("Firebase a refusé ou perdu la connexion : " + e.message);
 
 async function creer() {
   try {
     let code; do code = String(Math.floor(1000 + Math.random() * 9000)); while ((await partie(code).child("etat").get()).exists());
-    G = { code, liste: tirer(), suivante: 0, scores: {} };
+    G = { code, liste: tirer(), suivante: 0, scores: {}, niveau: regl.niveau, bloc: {}, sortis: [] };
     await partie(code).set({ cree: MAINTENANT(), etat: { phase: "salon", n: 0, total: G.liste.length } });
     memoriser(); ecouter(); salon();
   } catch (e) { preparation("Impossible d'ouvrir la partie : " + e.message + ". Vérifiez les règles de la base Firebase."); }
@@ -366,12 +422,22 @@ async function reprendre() {
   const s = lire("partie", null);
   try {
     if (!(await partie(s.code).child("etat").get()).exists()) { localStorage.removeItem("partie"); return preparation("Cette partie n'existe plus."); }
-    G = { ...s, scores: s.scores || {} }; ecouter();
+    G = { ...s, scores: s.scores || {}, niveau: s.niveau || 1, bloc: s.bloc || {}, sortis: s.sortis || [] }; ecouter();
     if (G.suivante >= G.liste.length) fin(); else { await partie(G.code).child("etat").set({ phase: "salon", n: G.suivante, total: G.liste.length }); salon(); }
   } catch (e) { preparation("Impossible de reprendre : " + e.message); }
 }
 function ecouter() { refA?.off(); refA = partie(G.code); refA.on("value", s => { G.p = s.val() || {}; maj(); }, alerteReseau); }
-function principal(txt, f) { G.action = f; return `<button class="fort pousse" id="go" onclick="G.action()">${txt}</button>`; }
+/* Un double clic ne doit jamais sauter un écran : le bouton principal se réveille après 0,9 s */
+function principal(txt, f) { G.action = f; G.des = Date.now() + 900; return `<button class="fort pousse" id="go" onclick="avancer()">${txt}</button>`; }
+function avancer() { if (!G?.action || Date.now() < G.des || $("#dlg").open) return; G.action(); }
+const btnQuitter = `<button class="discret pousse" onclick="quitterPartie()">Quitter</button>`;
+function quitterPartie() {
+  const joue = G.suivante > 0;
+  demander("Arrêter la partie ?", joue ? "" : "Tous les joueurs seront déconnectés.", [
+    ["Continuer à jouer", null, true],
+    ...(joue ? [["Terminer et voir le classement", () => { G.suivante = G.liste.length; memoriser(); fin(); }]] : []),
+    [joue ? "Quitter sans classement" : "Quitter", terminer]]);
+}
 const plein = `<button onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()">Plein écran</button>`;
 
 const adresse = location.origin + location.pathname.replace(/index\.html$/, "");
@@ -379,9 +445,9 @@ function qr(texte) { const q = qrcode(0, "M"); q.addData(texte); q.make(); retur
 
 function salon() {
   G.phase = "salon";
-  vue(`<div class="centre"><div class="entree"><div class="qr">${qr(adresse + "?code=" + G.code)}</div>
+  vue(`<div class="barre">${btnQuitter}</div><div class="centre"><div class="entree"><div class="qr">${qr(adresse + "?code=" + G.code)}</div>
       <div><h2>Scannez pour jouer</h2><p>ou allez sur <strong>${esc(adresse.replace(/^https?:\/\//, ""))}</strong><br>et tapez le code</p><div class="code">${G.code}</div></div></div><div class="noms" id="noms"></div></div>
-    <div class="barre">${plein}<button onclick="terminer()">Annuler la partie</button>${principal(G.suivante ? "Continuer" : "Commencer", question)}</div>`);
+    <div class="barre">${plein}${principal(G.suivante ? "Continuer" : "Commencer", question)}</div>`);
   maj();
 }
 function maj() {
@@ -392,18 +458,18 @@ function maj() {
   }
   if (G.phase === "question") {
     const nb = Object.keys(js).length, r = Object.keys(G.p?.reponses?.[G.n] || {}).filter(id => js[id]).length;
-    $("#nb").textContent = `${r} / ${nb} réponses`;
+    if ($("#nb")) $("#nb").textContent = `${r} / ${nb} réponses`;
     if (nb && r >= nb) resultat();
   }
 }
-function retirer(id) { if (id && confirm("Retirer ce joueur ?")) partie(G.code).child("joueurs/" + id).remove().catch(alerteReseau); }
+function retirer(id) { if (id) demander("Retirer ce joueur ?", G.p.joueurs?.[id]?.nom, [["Le garder", null, true], ["Retirer", () => partie(G.code).child("joueurs/" + id).remove().catch(alerteReseau)]]); }
 
 function question() {
-  G.n = G.suivante; G.c = G.liste[G.n]; G.phase = "musique";
+  G.n = G.suivante; if (G.liste[G.n].g) { G.liste[G.n] = piocher(G.liste[G.n].g, G.niveau); memoriser(); } G.c = G.liste[G.n]; G.phase = "musique";
   const c = G.c; if (c.texte) return montrerTexte(c);
   const yt = idYt(c.yt) && "yt", mp3 = c.mp3 && "mp3", src = regl.source === "mp3" ? mp3 || yt : yt || mp3;
   partie(G.code).child("etat").set({ phase: "musique", n: G.n, total: G.liste.length }).catch(alerteReseau);
-  vue(`<div class="barre"><strong>Question ${G.n + 1} sur ${G.liste.length}</strong></div>
+  vue(`<div class="barre"><strong>Question ${G.n + 1} sur ${G.liste.length} · Niveau ${G.niveau}, ${NIVEAUX[G.niveau - 1].toLowerCase()}</strong>${btnQuitter}</div>
     <div class="centre"><h2>${src ? "Écoutez bien…" : "Lancez la musique"}</h2><div id="msg"></div><div id="lecteur"></div></div>
     <div class="barre">${plein}${src ? `<button onclick="lancerExtrait('${src}')">Réécouter</button>` : ""}${src === "yt" && mp3 ? `<button onclick="lancerExtrait('mp3')">Passer au MP3</button>` : ""}${principal("Afficher les propositions", propositions)}</div>`);
   if (src) lancerExtrait(src);
@@ -411,7 +477,7 @@ function question() {
 /* On laisse le temps de lire avant de montrer les propositions */
 function montrerTexte(c) {
   partie(G.code).child("etat").set({ phase: "musique", n: G.n, total: G.liste.length, texte: c.texte, consigne: c.consigne }).catch(alerteReseau);
-  vue(`<div class="barre"><strong>Question ${G.n + 1} sur ${G.liste.length}</strong></div>
+  vue(`<div class="barre"><strong>Question ${G.n + 1} sur ${G.liste.length} · Niveau ${G.niveau}, ${NIVEAUX[G.niveau - 1].toLowerCase()}</strong>${btnQuitter}</div>
     <div class="centre"><h2>${esc(c.consigne)}</h2>${bulle(c.texte)}</div>
     <div class="barre">${plein}${principal("Afficher les propositions", propositions)}</div>`);
   clearTimeout(minuteur); minuteur = setTimeout(propositions, Math.min(9000, 2500 + c.texte.length * 45));
@@ -428,11 +494,12 @@ async function propositions() {
   const c = G.c, ordre = melange([c.vrai, c.p1, c.p2, c.p3]); G.choix = ordre; G.bonne = ordre.indexOf(c.vrai); G.duree = regl.duree;
   try { await partie(G.code).child("etat").set({ phase: "question", n: G.n, total: G.liste.length, choix: ordre, texte: c.texte || null, consigne: c.consigne || null, duree: G.duree, debut: MAINTENANT() }); }
   catch (e) { G.phase = "musique"; return alerteReseau(e); }
-  G.phase = "question";
-  vue(`<div class="barre"><h2 style="margin:0">${esc(c.consigne || "La suite, c'est…")}</h2><strong class="pousse" id="nb" style="font-size:24px"></strong></div>
+  if (G?.phase !== "attente") return;
+  G.phase = "question"; G.action = null;
+  vue(`<div class="barre"><h2 style="margin:0">${esc(c.consigne || "La suite, c'est…")}</h2><strong class="pousse" id="nb" style="font-size:24px"></strong>${btnQuitter.replace(" pousse", "")}</div>
     <div class="temps"><div style="animation:vide ${G.duree}s linear forwards"></div></div>${bulle(c.texte)}
     <div class="choix">${ordre.map((t, i) => `<div class="ch k${i}"><i>${FORMES[i]}</i><span>${esc(t)}</span></div>`).join("")}</div>
-    <div class="barre bas">${plein}${principal("Arrêter le temps", resultat)}</div>`);
+    <div class="barre bas">${plein}<button onclick="resultat()">Arrêter le temps</button></div>`);
   clearTimeout(minuteur); minuteur = setTimeout(resultat, G.duree * 1000 + 400);
   maj();
 }
@@ -443,33 +510,36 @@ function resultat() {
     const r = reps[id], s = G.scores[id] || { pts: 0 }; let gain = 0;
     if (r) { compte[r.c]++; if (r.c === G.bonne) { const t = Math.min(1, Math.max(0, (r.at - debut) / 1000 / G.duree)); gain = Math.round(1000 - 500 * t); } }
     G.scores[id] = { pts: s.pts + gain, gain };
+    const b = G.bloc[id] ??= { n: 0, ok: 0 }; b.n++; if (gain) b.ok++;
   }
-  G.suivante = G.n + 1; memoriser();
+  G.suivante = G.n + 1; if (G.suivante % CLASSEMENT_TOUS_LES === 0) bilanNiveau(); memoriser();
   partie(G.code).update({ scores: G.scores, etat: { phase: "resultat", n: G.n, total: G.liste.length, choix: G.choix, bonne: G.bonne } }).catch(alerteReseau);
   const finie = G.suivante >= G.liste.length, pause = G.suivante % CLASSEMENT_TOUS_LES === 0;
-  vue(`<h2>${esc(G.c.titre || "La bonne réponse")}</h2>${bulle(G.c.texte, G.c.vrai, G.c.ref)}
+  vue(`<div class="barre"><h2 style="margin:0">${esc(G.c.titre || "La bonne réponse")}</h2>${btnQuitter}</div>${bulle(G.c.texte, G.c.vrai, G.c.ref)}
     <div class="choix">${G.choix.map((t, i) => `<div class="ch k${i} ${i === G.bonne ? "gagne" : "perdu"}"><i>${i === G.bonne ? "✓" : FORMES[i]}</i><span>${esc(t)}</span><b>${compte[i]}</b></div>`).join("")}</div>
     <div class="barre bas">${plein}${principal(finie ? "Classement final" : pause ? "Voir le classement" : "Question suivante", finie ? fin : pause ? classement : question)}</div>`);
 }
 const lignes = () => classer(G.p.joueurs, G.scores).map((r, i) => `<div class="rang"><span>${i + 1}</span><span>${esc(r.nom)}</span><span>${r.pts}</span></div>`).join("");
 function classement() {
   G.phase = "classement"; partie(G.code).child("etat").set({ phase: "classement", n: G.n, total: G.liste.length }).catch(alerteReseau);
-  vue(`<h2>Classement après ${G.suivante} questions</h2><div class="centre">${lignes()}</div><div class="barre bas">${plein}${principal("Question suivante", question)}</div>`);
+  vue(`<div class="barre"><h2 style="margin:0">Classement après ${G.suivante} questions</h2>${btnQuitter}</div>
+    <div class="palier ${G.bilan?.monte ? "monte" : ""}">${G.bilan?.monte ? `<strong>Niveau ${G.niveau} : ${NIVEAUX[G.niveau - 1].toLowerCase()} !</strong> ${G.bilan.taux} % de bonnes réponses, bravo.` : G.niveau === 4 ? `<strong>Niveau maximum.</strong> ${G.bilan?.taux ?? 0} % de bonnes réponses.` : `<strong>On reste au niveau ${G.niveau}.</strong> ${G.bilan?.taux ?? 0} % de bonnes réponses, il en faut 80 % pour monter.`}</div><div class="centre">${lignes()}</div><div class="barre bas">${plein}${principal("Question suivante", question)}</div>`);
 }
 async function fin() {
-  G.phase = "fin"; if (!G.p) G.p = (await partie(G.code).get()).val() || {};
+  clearTimeout(minuteur); arreter(); G.phase = "fin"; G.action = null; if (!G.p) G.p = (await partie(G.code).get()).val() || {};
   partie(G.code).child("etat").set({ phase: "fin", n: G.liste.length, total: G.liste.length }).catch(alerteReseau);
-  vue(`<h2>Classement final</h2><div class="centre">${lignes()}</div><div class="barre bas">${plein}<button class="pousse" onclick="terminer()">Fermer la partie</button></div>`); G.action = null;
+  const c = classer(G.p.joueurs, G.scores), marche = i => c[i] ? `<div class="p${i + 1}"><b>${i + 1}</b>${esc(c[i].nom)}<span>${c[i].pts} points</span></div>` : "";
+  vue(`${confettis(90)}<h2 style="text-align:center">Classement final</h2><div class="centre"><div class="podium">${marche(1)}${marche(0)}${marche(2)}</div>
+    <div class="suite">${c.slice(3).map((j, i) => `<div class="rang"><span>${i + 4}</span><span>${esc(j.nom)}</span><span>${j.pts}</span></div>`).join("")}</div></div><div class="barre bas">${plein}<button class="pousse" onclick="terminer()">Fermer la partie</button></div>`); G.action = null;
 }
 function terminer() {
-  if (!confirm("Fermer la partie pour tout le monde ?")) return;
-  clearTimeout(minuteur); refA?.off(); partie(G.code).remove().catch(alerteReseau); localStorage.removeItem("partie"); G = null; preparation();
+  clearTimeout(minuteur); arreter(); refA?.off(); partie(G.code).remove().catch(alerteReseau); localStorage.removeItem("partie"); G = null; preparation();
 }
 
 /* Espace ou flèche droite = bouton principal (marche avec une télécommande de présentation) */
 addEventListener("keydown", e => {
   if (!G?.action || !["Space", "ArrowRight", "PageDown"].includes(e.code) || e.repeat || $("#go")?.disabled) return;
-  e.preventDefault(); G.action();
+  e.preventDefault(); avancer();
 });
 addEventListener("beforeunload", e => { if (G && G.phase !== "fin") e.preventDefault(); });
 
