@@ -1,0 +1,22 @@
+{
+  "rules": {
+    "parties": {
+      "$code": {
+        ".read": "$code.matches(/^[0-9]{4}$/)",
+        ".write": "$code.matches(/^[0-9]{4}$/)",
+        "joueurs": {
+          "$id": {
+            "nom": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 18" }
+          }
+        },
+        "reponses": {
+          "$n": {
+            "$id": {
+              ".validate": "!data.exists() && root.child('parties').child($code).child('etat/phase').val() == 'question' && newData.child('c').isNumber() && newData.child('at').val() == now"
+            }
+          }
+        }
+      }
+    }
+  }
+}

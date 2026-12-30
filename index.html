@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La Suite !</title>
+
+<script>
+/* ============================================================
+   À REMPLIR UNE SEULE FOIS : collez ici les valeurs données par Firebase
+   ============================================================ */
+const CONFIG_FIREBASE = {
+  apiKey: "AIzaSyCEnj5TYr0ASEXOQuskRHsHLWAtArJIErY",
+  authDomain: "soiree-31-1d2d9.firebaseapp.com",
+  databaseURL: "https://soiree-31-1d2d9-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "soiree-31-1d2d9",
+  appId: "1:774554295487:web:c20d629af23ab0d3707a0a"
+};
+/* ============================================================ */
+</script>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&display=swap">
+<style>
+:root{--fond:#12343b;--fond2:#1b464f;--creme:#fff4dc;--encre:#10262b;--c0:#c8401c;--c1:#f2b134;--c2:#0d7a71;--c3:#b83c80;--ok:#7ddc8a}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;background:var(--fond);color:var(--creme);font:500 18px/1.45 "Bricolage Grotesque",system-ui,sans-serif}
+#app{min-height:100vh;min-height:100dvh;padding:20px;max-width:1500px;margin:auto;display:flex;flex-direction:column}
+h1,h2{font-weight:800;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(40px,7vw,84px)}h2{font-size:clamp(26px,4vw,48px)}
+p{margin:0 0 1em}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:12px;padding:12px 20px;background:var(--fond2);color:var(--creme);min-height:46px}
+button.fort{background:var(--creme);color:var(--encre);font-weight:800}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--c1);outline-offset:2px}
+input,select{width:100%;background:#fff;color:var(--encre);border:0;border-radius:10px;padding:11px 12px;font-size:17px}
+input[type=file]{background:none;color:var(--creme);padding:8px 0}
+label{display:block;font-size:15px;margin-bottom:12px}
+label input,label select{margin-top:4px}
+a{color:var(--c1)}
+.centre{margin:auto;text-align:center;width:100%}
+.etroit{max-width:420px}
+.barre{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.pousse{margin-left:auto}
+.alerte{background:var(--c1);color:var(--encre);border-radius:12px;padding:12px 16px;margin-bottom:16px}
+.code{font-size:clamp(90px,20vw,240px);font-weight:800;letter-spacing:.08em;line-height:1;margin-right:-.08em}
+.noms{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:24px 0;min-height:54px}
+.noms button{font-size:24px;font-weight:800}
+.chanson{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--fond2)}
+.chanson .t{flex:1;min-width:0}.chanson small{opacity:.8;display:block}
+.chanson button{padding:8px 13px}
+.grille2{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.grille4{display:grid;grid-template-columns:repeat(4,1fr);gap:0 18px}
+fieldset{border:1px solid #3b6a73;border-radius:14px;margin:0 0 18px;padding:14px 16px 4px}
+legend{padding:0 8px;font-weight:800}
+.choix{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:auto 0}
+.ch{border-radius:16px;padding:26px 24px;font-size:clamp(22px,2.7vw,42px);font-weight:800;line-height:1.2;color:#fff;display:flex;gap:18px;align-items:center;text-align:left;min-height:min(130px,14vh);overflow-wrap:anywhere}
+.ch i{font-style:normal;flex:none}.ch b{margin-left:auto}
+.k0{background:var(--c0)}.k1{background:var(--c1);color:var(--encre)}.k2{background:var(--c2)}.k3{background:var(--c3)}
+.perdu{opacity:.25}.gagne{outline:6px solid var(--creme)}
+.bulle{background:var(--creme);color:var(--encre);border-radius:26px;padding:clamp(18px,3vw,36px);margin:16px auto;max-width:1150px;width:100%;font-size:clamp(22px,min(3vw,4.6vh),44px);font-weight:800;line-height:1.3;text-align:center;text-wrap:balance}
+.tel .bulle{font-size:18px;padding:14px 16px;margin:0 0 4px;border-radius:16px;font-weight:500}
+.bulle u{display:inline-block;min-width:3.2em;height:1.05em;vertical-align:-.2em;border-radius:.55em;background:var(--c1);text-decoration:none}
+.bulle mark{background:var(--c1);color:inherit;border-radius:.4em;padding:0 .25em}
+.bulle small{display:block;font-size:.55em;font-weight:500;margin-top:.7em}
+.compte{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--fond2);max-width:700px}
+.compte .t{flex:1}.compte small{display:block;opacity:.8}.compte output{font-size:28px;font-weight:800;min-width:2ch;text-align:center}
+.compte button{padding:0;width:48px;font-size:24px}
+.temps{height:14px;border-radius:7px;background:var(--fond2);overflow:hidden;margin:14px 0}
+.temps div{height:100%;background:var(--c1);transform-origin:left}
+@keyframes vide{to{transform:scaleX(0)}}
+.tel .choix{grid-template-columns:1fr;flex:1;margin:0;gap:12px}
+.tel .ch{font-size:20px;min-height:84px;padding:14px 18px;width:100%}
+.rang{display:flex;gap:18px;align-items:center;background:var(--fond2);border-radius:14px;padding:min(12px,1.2vh) 22px;margin:min(10px,.9vh) auto;max-width:900px;width:100%;line-height:1.3;font-size:clamp(18px,min(2.6vw,3.6vh),34px);font-weight:800}
+.rang:first-child{background:var(--c1);color:var(--encre)}
+.rang span:last-child{margin-left:auto;font-variant-numeric:tabular-nums}
+#lecteur{display:flex;justify-content:center;margin:18px 0}
+#lecteur iframe{width:min(640px,90vw);height:min(360px,50.6vw);border:0;border-radius:14px}
+.onde{display:flex;gap:10px;height:120px;align-items:center;justify-content:center}
+.onde s{width:14px;height:100%;border-radius:7px;background:var(--c1);animation:o 1s ease-in-out infinite alternate}
+.onde s:nth-child(2){animation-delay:-.4s}.onde s:nth-child(3){animation-delay:-.8s}.onde s:nth-child(4){animation-delay:-.2s}.onde s:nth-child(5){animation-delay:-.6s}
+@keyframes o{from{transform:scaleY(.2)}to{transform:scaleY(1)}}
+.enorme{font-size:clamp(48px,14vw,110px);font-weight:800;line-height:1.05}
+.bas{margin-top:auto;padding-top:20px}
+@media(max-width:700px){.grille2,.grille4{grid-template-columns:1fr 1fr}.chanson{flex-wrap:wrap}.chanson .t{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){.onde s{animation:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script src="questions.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const vue = (h, cls="") => { $("#app").className = cls; $("#app").innerHTML = h; };
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+const lire = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+const ecrire = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+const melange = t => { t = [...t]; for (let i = t.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [t[i], t[j]] = [t[j], t[i]]; } return t; };
+const FORMES = ["▲", "●", "■", "★"];
+const CLASSEMENT_TOUS_LES = 5;
+const TROU = "_____";
+const bulle = (t, mot, ref) => t ? `<div class="bulle">${esc(t).replace(TROU, mot ? `<mark>${esc(mot)}</mark>` : "<u></u>")}${ref ? `<small>${esc(ref)}</small>` : ""}</div>` : "";
+
+/* ---------- Connexion Firebase ---------- */
+let db = null, erreurDb = "";
+if (!CONFIG_FIREBASE.apiKey) erreurDb = "Le jeu n'est pas encore relié à Firebase : la configuration en haut du fichier est vide.";
+else if (!CONFIG_FIREBASE.databaseURL) erreurDb = "Il manque « databaseURL » dans la configuration Firebase. Créez d'abord la Realtime Database, puis recopiez la configuration.";
+else if (typeof firebase === "undefined") erreurDb = "Impossible de joindre Firebase. Vérifiez la connexion internet, puis rechargez la page.";
+else { try { firebase.initializeApp(CONFIG_FIREBASE); db = firebase.database(); } catch (e) { erreurDb = "Configuration Firebase incorrecte : " + e.message; } }
+const partie = c => db.ref("parties/" + c);
+const MAINTENANT = () => firebase.database.ServerValue.TIMESTAMP;
+const classer = (joueurs, scores) => Object.entries(joueurs || {}).map(([id, j]) => ({ id, nom: j.nom, pts: scores?.[id]?.pts || 0 })).sort((a, b) => b.pts - a.pts);
+
+/* ============================================================
+   CÔTÉ JOUEUR (téléphone)
+   ============================================================ */
+const moi = lire("joueur", null) || { id: uid(), nom: "", code: "" };
+let sig = "", refJ = null;
+
+function accueil(msg = "") {
+  sig = "";
+  vue(`<div class="centre etroit"><h1>La Suite !</h1>
+    ${msg || erreurDb ? `<div class="alerte">${esc(msg || erreurDb)}</div>` : ""}
+    <form onsubmit="rejoindre(event)">
+      <label>Code de la partie<input id="code" inputmode="numeric" maxlength="4" autocomplete="off" required style="font-size:36px;text-align:center;letter-spacing:.2em"></label>
+      <label>Votre pseudo<input id="nom" maxlength="18" required value="${esc(moi.nom)}"></label>
+      <button class="fort" style="width:100%" ${db ? "" : "disabled"}>Rejoindre</button>
+    </form>
+    <p style="margin-top:40px"><a href="#animateur">Je suis l'animateur</a></p></div>`);
+}
+async function rejoindre(e) {
+  e.preventDefault();
+  const code = $("#code").value.trim(), nom = $("#nom").value.trim();
+  if (!nom) return;
+  if (!/^\d{4}$/.test(code)) return accueil("Le code comporte 4 chiffres.");
+  try {
+    const s = (await partie(code).get()).val();
+    if (!s?.etat) return accueil("Aucune partie avec ce code.");
+    if (Object.entries(s.joueurs || {}).some(([id, j]) => id !== moi.id && j.nom.toLowerCase() === nom.toLowerCase())) { moi.nom = nom; return accueil("Ce pseudo est déjà pris."); }
+    Object.assign(moi, { nom, code }); ecrire("joueur", moi);
+    await partie(code).child("joueurs/" + moi.id).set({ nom });
+    suivre(code);
+  } catch (err) { accueil("Connexion impossible : " + err.message); }
+}
+function suivre(code) {
+  refJ?.off(); refJ = partie(code);
+  refJ.on("value", s => afficherJoueur(s.val()), err => accueil("Connexion perdue : " + err.message));
+}
+function quitter(msg) { refJ?.off(); refJ = null; moi.code = ""; ecrire("joueur", moi); accueil(msg); }
+function afficherJoueur(p) {
+  if (!p?.etat) return quitter("La partie est terminée.");
+  if (!p.joueurs?.[moi.id]) return quitter("Vous avez été retiré de la partie.");
+  const e = p.etat, rep = p.reponses?.[e.n]?.[moi.id], sc = p.scores?.[moi.id];
+  const s = [e.phase, e.n, rep?.c, e.phase === "resultat" ? sc?.pts : ""].join("|");
+  if (s === sig) return; sig = s;
+  const rangs = classer(p.joueurs, p.scores), rang = rangs.findIndex(r => r.id === moi.id) + 1;
+  const pied = `<div class="bas barre"><span>${esc(moi.nom)}</span><strong class="pousse">${sc?.pts || 0} pts</strong></div>`;
+  const onde = `<div class="onde"><s></s><s></s><s></s><s></s><s></s></div>`;
+  if (e.phase === "salon") vue(`<div class="centre"><h2>Vous êtes dans la partie, ${esc(moi.nom)}</h2><p>Regardez le grand écran, ça va commencer.</p></div>`);
+  else if (e.phase === "musique") vue(`<div class="centre">${e.texte ? `<p>${esc(e.consigne)}</p>${bulle(e.texte)}` : `<h2>Écoutez bien…</h2>${onde}`}<p style="margin-top:20px">Question ${e.n + 1} sur ${e.total}</p></div>${pied}`);
+  else if (e.phase === "question" && rep == null) vue(`${e.texte ? `<p style="margin:0 0 6px">${esc(e.consigne)}</p>${bulle(e.texte)}` : "<h2>La suite, c'est…</h2>"}
+      <div class="temps"><div style="animation:vide ${e.duree}s linear forwards"></div></div>
+      <div class="choix">${e.choix.map((c, i) => `<button class="ch k${i}" onclick="repondre(${e.n},${i})"><i>${FORMES[i]}</i><span>${esc(c)}</span></button>`).join("")}</div>`, "tel");
+  else if (e.phase === "question") vue(`<div class="centre"><div class="enorme">${FORMES[rep.c]}</div><h2>Réponse envoyée</h2><p>On attend les autres.</p></div>${pied}`);
+  else if (e.phase === "resultat") {
+    const bon = rep && rep.c === e.bonne;
+    vue(`<div class="centre"><div class="enorme" style="color:${bon ? "var(--ok)" : "var(--c1)"}">${bon ? "Bravo !" : rep ? "Raté" : "Trop tard"}</div>
+      ${bon ? `<h2>+${sc?.gain || 0} points</h2>` : `<p>La bonne réponse :<br><strong>${esc(e.choix[e.bonne])}</strong></p>`}<p>Vous êtes ${rang === 1 ? "1er" : rang + "e"}</p></div>${pied}`);
+  }
+  else vue(`<div class="centre"><p>${e.phase === "fin" ? "Classement final" : "Classement"}</p><div class="enorme">${rang === 1 ? "1er" : rang + "e"}</div><h2>${sc?.pts || 0} points</h2></div>`);
+}
+async function repondre(n, c) {
+  document.querySelectorAll(".ch").forEach(b => b.disabled = true);
+  try { await partie(moi.code).child(`reponses/${n}/${moi.id}`).set({ c, at: MAINTENANT() }); }
+  catch { /* temps écoulé ou réponse déjà donnée : l'écran suivant s'affiche tout seul */ }
+}
+
+/* ============================================================
+   CÔTÉ ANIMATEUR : préparation
+   ============================================================ */
+let chansons = lire("chansons", []);
+let regl = { source: "yt", duree: 20, mot: 8, ref: 4, quiz: 8, ...lire("reglages", {}) };
+
+/* ---------- Tirage : on évite ce qui est déjà sorti aux parties précédentes ---------- */
+const GENRES = {
+  mot: { nom: "Versets à compléter", aide: "Un mot manque dans le verset", banque: VERSETS, cle: v => "m" + v[0],
+    faire: ([ref, t, mot, pieges]) => ({ consigne: "Complétez le verset", texte: t.replace(new RegExp(`(?<![\\p{L}])${mot}(?![\\p{L}])`, "u"), TROU), vrai: mot, p: pieges, ref }) },
+  ref: { nom: "D'où vient ce verset ?", aide: "Retrouver la référence", banque: VERSETS, cle: v => "r" + v[0],
+    faire: ([ref, t, , , pieges]) => ({ consigne: "D'où vient ce verset ?", texte: t, vrai: ref, p: pieges, ref }) },
+  quiz: { nom: "Questions sur la Bible", aide: "Personnages, récits, chiffres", banque: QUIZ, cle: v => "q" + v[0],
+    faire: ([q, vrai, pieges, ref]) => ({ consigne: "Question", texte: q, vrai, p: pieges, ref }) }
+};
+function tirer() {
+  let vus = lire("vus", []); const liste = [], versets = new Set();
+  for (const [g, genre] of Object.entries(GENRES)) {
+    const libre = v => g === "quiz" || !versets.has(v[0]);
+    let choix = melange(genre.banque.filter(v => libre(v) && !vus.includes(genre.cle(v))));
+    if (choix.length < regl[g]) { vus = vus.filter(k => k[0] !== g[0]); choix = [...choix, ...melange(genre.banque.filter(v => libre(v) && !choix.includes(v)))]; }
+    for (const v of choix.slice(0, regl[g])) { vus.push(genre.cle(v)); if (g !== "quiz") versets.add(v[0]); const { p, ...q } = genre.faire(v); liste.push({ ...q, p1: p[0], p2: p[1], p3: p[2] }); }
+  }
+  ecrire("vus", vus);
+  return melange([...liste, ...chansons.filter(prete)]);
+}
+function regler(g, d) { regl[g] = Math.max(0, Math.min(25, regl[g] + d)); sauver(); preparation(); }
+const sauver = () => { ecrire("chansons", chansons); ecrire("reglages", regl); };
+const sec = t => { t = String(t || "").trim().replace(",", "."); if (!t) return 0; return t.split(":").reduce((a, b) => a * 60 + (parseFloat(b) || 0), 0); };
+const idYt = u => (String(u || "").match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{11})/) || [])[1] || "";
+const prete = c => { const t = [c.vrai, c.p1, c.p2, c.p3].map(x => (x || "").trim().toLowerCase()); return t.every(Boolean) && new Set(t).size === 4; };
+
+/* Les MP3 sont gardés dans ce navigateur */
+const idb = (mode, f) => new Promise((ok, ko) => {
+  const o = indexedDB.open("lasuite", 1);
+  o.onupgradeneeded = () => o.result.createObjectStore("mp3");
+  o.onerror = () => ko(o.error);
+  o.onsuccess = () => { const t = o.result.transaction("mp3", mode), r = f(t.objectStore("mp3")); t.oncomplete = () => { ok(r.result); o.result.close(); }; t.onerror = () => ko(t.error); };
+});
+
+function preparation(msg = "") {
+  arreter();
+  const nc = chansons.filter(prete).length, n = regl.mot + regl.ref + regl.quiz + nc, enCours = lire("partie", null);
+  vue(`<h2>Préparer la partie</h2>
+    ${msg || erreurDb ? `<div class="alerte">${esc(msg || erreurDb)}</div>` : ""}
+    ${Object.entries(GENRES).map(([g, x]) => `<div class="compte"><div class="t"><strong>${x.nom}</strong><small>${x.aide}</small></div>
+      <button onclick="regler('${g}',-1)" aria-label="Moins : ${x.nom}">−</button><output>${regl[g]}</output><button onclick="regler('${g}',1)" aria-label="Plus : ${x.nom}">+</button></div>`).join("")}
+    <div class="compte"><div class="t"><strong>Chansons</strong><small>${nc ? nc + " dans la partie" : "Facultatif, aucune pour l'instant"}</small></div><button style="width:auto;padding:0 18px;font-size:18px" onclick="pageChansons()">Gérer</button></div>
+    <label style="max-width:340px;margin-top:20px">Temps pour répondre<select onchange="regl.duree=+this.value;sauver()">${[10, 15, 20, 30, 45].map(d => `<option value="${d}" ${d === regl.duree ? "selected" : ""}>${d} secondes</option>`).join("")}</select></label>
+    <p style="opacity:.8">Les questions sont tirées au hasard : l'animateur peut jouer aussi, avec son téléphone.</p>
+    <div class="barre bas"><button class="fort" onclick="creer()" ${n && db ? "" : "disabled"}>Ouvrir la partie (${n} question${n > 1 ? "s" : ""})</button>
+      ${enCours && db ? `<button onclick="reprendre()">Reprendre la partie ${enCours.code}</button>` : ""}
+      <a class="pousse" href="#">Retour à l'écran joueur</a></div>`);
+}
+function pageChansons(msg = "") {
+  arreter();
+  const n = chansons.filter(prete).length;
+  vue(`<div class="barre" style="margin-bottom:20px"><h2 style="margin:0">Mes chansons</h2>
+      <button class="pousse" onclick="exporter()">Sauvegarder la liste</button>
+      <button onclick="$('#imp').click()">Recharger une liste</button><input id="imp" type="file" accept=".json" hidden onchange="importer(this)"></div>
+    ${msg || erreurDb ? `<div class="alerte">${esc(msg || erreurDb)}</div>` : ""}
+    <div>${chansons.map((c, i) => `<div class="chanson"><div class="t"><strong>${i + 1}. ${esc(c.titre || "Sans titre")}</strong>
+      <small>${[idYt(c.yt) && "YouTube", c.mp3 && "MP3"].filter(Boolean).join(" + ") || "Musique lancée à la main"}${prete(c) ? "" : " · à compléter, ne sera pas jouée"}</small></div>
+      <button onclick="bouger(${i},-1)" aria-label="Monter" ${i ? "" : "disabled"}>↑</button><button onclick="bouger(${i},1)" aria-label="Descendre" ${i < chansons.length - 1 ? "" : "disabled"}>↓</button>
+      <button onclick="editer(${i})">Modifier</button><button onclick="supprimer(${i})">Supprimer</button></div>`).join("") || "<p>Aucune chanson pour l'instant. Ajoutez la première.</p>"}</div>
+    <p style="margin-top:18px"><button class="${n ? "" : "fort"}" onclick="editer(-1)">Ajouter une chanson</button></p>
+    <div style="max-width:340px;margin-top:20px">
+      <label>Musique à utiliser<select onchange="regl.source=this.value;sauver()"><option value="yt">YouTube d'abord</option><option value="mp3" ${regl.source === "mp3" ? "selected" : ""}>MP3 d'abord (connexion fragile)</option></select></label>
+      </div>
+    <div class="barre bas"><button class="fort" onclick="preparation()">Retour à la partie</button></div>`);
+}
+function bouger(i, d) { [chansons[i], chansons[i + d]] = [chansons[i + d], chansons[i]]; sauver(); pageChansons(); }
+function supprimer(i) { if (!confirm(`Supprimer « ${chansons[i].titre || "Sans titre"} » ?`)) return; idb("readwrite", s => s.delete(chansons[i].id)).catch(() => {}); chansons.splice(i, 1); sauver(); pageChansons(); }
+function exporter() {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(chansons, null, 1)], { type: "application/json" }));
+  a.download = "la-suite-chansons.json"; a.click();
+  if (chansons.some(c => c.mp3)) pageChansons("Liste sauvegardée. Les MP3 n'y sont pas inclus : sur un autre ordinateur, il faudra les choisir à nouveau.");
+}
+async function importer(el) {
+  try {
+    const t = JSON.parse(await el.files[0].text()); if (!Array.isArray(t)) throw 0;
+    if (chansons.length && !confirm("Remplacer la liste actuelle ?")) return;
+    const cles = await idb("readonly", s => s.getAllKeys()).catch(() => []);
+    chansons = t.map(c => ({ ...c, id: /^\w+$/.test(c.id) ? c.id : uid() })).map(c => ({ ...c, mp3: cles.includes(c.id) ? c.mp3 : "" }));
+    sauver(); pageChansons();
+  } catch { pageChansons("Ce fichier n'est pas une liste de chansons valide."); }
+}
+
+let ed = null;
+function editer(i) {
+  arreter();
+  ed = { i, c: i < 0 ? { id: uid() } : { ...chansons[i] }, fichier: null };
+  const c = ed.c, ch = (k, l, p = "") => `<label>${l}<input id="f_${k}" value="${esc(c[k])}" placeholder="${p}" autocomplete="off"></label>`;
+  vue(`<h2>${i < 0 ? "Nouvelle chanson" : "Modifier la chanson"}</h2><div id="msg"></div>
+    ${ch("titre", "Titre et artiste (affichés après la réponse)")}
+    <fieldset><legend>YouTube</legend>${ch("yt", "Lien de la vidéo")}<div class="grille2">${ch("yd", "Début", "1:05")}${ch("yf", "Fin (juste avant la suite)", "1:18")}</div><p><button onclick="tester('yt')">Écouter l'extrait</button></p></fieldset>
+    <fieldset><legend>MP3 (secours)</legend><label>${c.mp3 ? "Fichier actuel : " + esc(c.mp3) : "Fichier"}<input id="f_mp3" type="file" accept="audio/*" onchange="ed.fichier=this.files[0]"></label><div class="grille2">${ch("md", "Début", "1:05")}${ch("mf", "Fin (juste avant la suite)", "1:18")}</div><p><button onclick="tester('mp3')">Écouter l'extrait</button></p></fieldset>
+    <div id="lecteur"></div>
+    <fieldset><legend>La suite des paroles</legend>${ch("vrai", "La vraie suite")}${ch("p1", "Piège 1")}${ch("p2", "Piège 2")}${ch("p3", "Piège 3")}</fieldset>
+    <div class="barre"><button class="fort" onclick="valider()">Enregistrer</button><button onclick="pageChansons()">Annuler</button></div>`);
+}
+const info = m => { const e = $("#msg"); if (e) { e.innerHTML = m ? `<div class="alerte">${esc(m)}</div>` : ""; if (m) e.scrollIntoView({ block: "center" }); } };
+function recolter() { for (const k of ["titre", "yt", "yd", "yf", "md", "mf", "vrai", "p1", "p2", "p3"]) ed.c[k] = $("#f_" + k).value.trim(); }
+function controler(c, src) {
+  const [d, f] = src === "yt" ? [c.yd, c.yf] : [c.md, c.mf];
+  if (src === "yt" && !idYt(c.yt)) return "Le lien YouTube n'est pas reconnu.";
+  if (sec(f) <= sec(d)) return `${src === "yt" ? "YouTube" : "MP3"} : la fin de l'extrait doit être après le début.`;
+  return "";
+}
+function tester(src) {
+  recolter(); info("");
+  if (src === "mp3" && !ed.fichier && !ed.c.mp3) return info("Choisissez d'abord un fichier MP3.");
+  const m = controler(ed.c, src); if (m) return info(m);
+  jouer(ed.c, src, () => {}, info, ed.fichier);
+}
+async function valider() {
+  recolter(); const c = ed.c;
+  const m = (c.yt && controler(c, "yt")) || ((ed.fichier || c.mp3) && controler(c, "mp3"));
+  if (m) return info(m);
+  if ([c.vrai, c.p1, c.p2, c.p3].every(Boolean) && !prete(c)) return info("Deux propositions sont identiques.");
+  if (ed.fichier) { try { await idb("readwrite", s => s.put(ed.fichier, c.id)); c.mp3 = ed.fichier.name; } catch { return info("Ce navigateur n'a pas pu enregistrer le MP3 (espace insuffisant ou navigation privée)."); } }
+  if (ed.i < 0) chansons.push(c); else chansons[ed.i] = c;
+  sauver(); pageChansons();
+}
+
+/* ---------- Lecture des extraits ---------- */
+let lecture = 0, nettoyer = null, apiYt = null;
+function arreter() { lecture++; nettoyer?.(); nettoyer = null; const l = $("#lecteur"); if (l) l.innerHTML = ""; }
+const chargerYt = () => apiYt ??= new Promise((ok, ko) => {
+  window.onYouTubeIframeAPIReady = ok;
+  const s = document.createElement("script"); s.src = "https://www.youtube.com/iframe_api";
+  s.onerror = () => { apiYt = null; ko(new Error("YouTube est injoignable.")); }; document.head.append(s);
+});
+async function jouer(c, src, fini, souci, fichier) {
+  arreter(); const jeton = lecture, actif = () => jeton === lecture;
+  const terminer = () => { if (actif()) { arreter(); fini(); } };
+  const rate = m => { if (actif()) { arreter(); souci(m); } };
+  try {
+    if (src === "yt") {
+      await chargerYt(); if (!actif()) return;
+      const el = document.createElement("div"); $("#lecteur").append(el);
+      const d = sec(c.yd), f = sec(c.yf);
+      const pl = new YT.Player(el, { videoId: idYt(c.yt), playerVars: { start: Math.floor(d), autoplay: 1, controls: 0, rel: 0, playsinline: 1, disablekb: 1 },
+        events: { onReady: () => { if (actif()) { pl.seekTo(d, true); pl.playVideo(); } },
+          onError: e => rate(e.data === 101 || e.data === 150 ? "Cette vidéo interdit la lecture hors de YouTube. Prenez une autre version ou un MP3." : "YouTube ne peut pas lire cette vidéo.") } });
+      const h = setInterval(() => { const t = pl.getCurrentTime?.() || 0; if (t >= f) terminer(); }, 80);
+      nettoyer = () => { clearInterval(h); try { pl.destroy(); } catch {} };
+    } else {
+      const b = fichier || await idb("readonly", s => s.get(c.id)); if (!actif()) return;
+      if (!b) return rate("Le MP3 n'est pas sur cet ordinateur.");
+      const url = URL.createObjectURL(b), a = new Audio(url), f = sec(c.mf); let h;
+      nettoyer = () => { clearInterval(h); a.pause(); URL.revokeObjectURL(url); };
+      a.onerror = () => rate("Ce fichier audio est illisible.");
+      a.onended = terminer;
+      a.onloadedmetadata = () => { a.currentTime = sec(c.md); a.play().catch(() => rate("Le navigateur a bloqué le son. Cliquez une fois sur la page et réessayez.")); };
+      h = setInterval(() => { if (a.currentTime >= f) terminer(); }, 50);
+      $("#lecteur").innerHTML = `<div class="onde"><s></s><s></s><s></s><s></s><s></s></div>`;
+    }
+  } catch (e) { rate(e.message); }
+}
+
+/* ============================================================
+   CÔTÉ ANIMATEUR : la partie
+   ============================================================ */
+let G = null, refA = null, minuteur = null;
+const memoriser = () => ecrire("partie", { code: G.code, liste: G.liste, suivante: G.suivante, scores: G.scores });
+const alerteReseau = e => alert("Firebase a refusé ou perdu la connexion : " + e.message);
+
+async function creer() {
+  try {
+    let code; do code = String(Math.floor(1000 + Math.random() * 9000)); while ((await partie(code).child("etat").get()).exists());
+    G = { code, liste: tirer(), suivante: 0, scores: {} };
+    await partie(code).set({ cree: MAINTENANT(), etat: { phase: "salon", n: 0, total: G.liste.length } });
+    memoriser(); ecouter(); salon();
+  } catch (e) { preparation("Impossible d'ouvrir la partie : " + e.message + ". Vérifiez les règles de la base Firebase."); }
+}
+async function reprendre() {
+  const s = lire("partie", null);
+  try {
+    if (!(await partie(s.code).child("etat").get()).exists()) { localStorage.removeItem("partie"); return preparation("Cette partie n'existe plus."); }
+    G = { ...s, scores: s.scores || {} }; ecouter();
+    if (G.suivante >= G.liste.length) fin(); else { await partie(G.code).child("etat").set({ phase: "salon", n: G.suivante, total: G.liste.length }); salon(); }
+  } catch (e) { preparation("Impossible de reprendre : " + e.message); }
+}
+function ecouter() { refA?.off(); refA = partie(G.code); refA.on("value", s => { G.p = s.val() || {}; maj(); }, alerteReseau); }
+function principal(txt, f) { G.action = f; return `<button class="fort pousse" id="go" onclick="G.action()">${txt}</button>`; }
+const plein = `<button onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()">Plein écran</button>`;
+
+function salon() {
+  G.phase = "salon";
+  vue(`<div class="centre"><h2>Allez sur ${esc(location.host + location.pathname.replace(/index\.html$/, ""))}</h2><p>et tapez le code</p><div class="code">${G.code}</div><div class="noms" id="noms"></div></div>
+    <div class="barre">${plein}<button onclick="terminer()">Annuler la partie</button>${principal(G.suivante ? "Continuer" : "Commencer", question)}</div>`);
+  maj();
+}
+function maj() {
+  if (!G) return; const js = G.p?.joueurs || {};
+  if (G.phase === "salon") {
+    $("#noms").innerHTML = Object.entries(js).map(([id, j]) => `<button title="Cliquer pour retirer" onclick="retirer('${/^\w+$/.test(id) ? id : ""}')">${esc(j.nom)}</button>`).join("") || "<p>En attente des joueurs…</p>";
+    $("#go").disabled = !Object.keys(js).length;
+  }
+  if (G.phase === "question") {
+    const nb = Object.keys(js).length, r = Object.keys(G.p?.reponses?.[G.n] || {}).filter(id => js[id]).length;
+    $("#nb").textContent = `${r} / ${nb} réponses`;
+    if (nb && r >= nb) resultat();
+  }
+}
+function retirer(id) { if (id && confirm("Retirer ce joueur ?")) partie(G.code).child("joueurs/" + id).remove().catch(alerteReseau); }
+
+function question() {
+  G.n = G.suivante; G.c = G.liste[G.n]; G.phase = "musique";
+  const c = G.c; if (c.texte) return montrerTexte(c);
+  const yt = idYt(c.yt) && "yt", mp3 = c.mp3 && "mp3", src = regl.source === "mp3" ? mp3 || yt : yt || mp3;
+  partie(G.code).child("etat").set({ phase: "musique", n: G.n, total: G.liste.length }).catch(alerteReseau);
+  vue(`<div class="barre"><strong>Question ${G.n + 1} sur ${G.liste.length}</strong></div>
+    <div class="centre"><h2>${src ? "Écoutez bien…" : "Lancez la musique"}</h2><div id="msg"></div><div id="lecteur"></div></div>
+    <div class="barre">${plein}${src ? `<button onclick="lancerExtrait('${src}')">Réécouter</button>` : ""}${src === "yt" && mp3 ? `<button onclick="lancerExtrait('mp3')">Passer au MP3</button>` : ""}${principal("Afficher les propositions", propositions)}</div>`);
+  if (src) lancerExtrait(src);
+}
+/* On laisse le temps de lire avant de montrer les propositions */
+function montrerTexte(c) {
+  partie(G.code).child("etat").set({ phase: "musique", n: G.n, total: G.liste.length, texte: c.texte, consigne: c.consigne }).catch(alerteReseau);
+  vue(`<div class="barre"><strong>Question ${G.n + 1} sur ${G.liste.length}</strong></div>
+    <div class="centre"><h2>${esc(c.consigne)}</h2>${bulle(c.texte)}</div>
+    <div class="barre">${plein}${principal("Afficher les propositions", propositions)}</div>`);
+  clearTimeout(minuteur); minuteur = setTimeout(propositions, Math.min(9000, 2500 + c.texte.length * 45));
+}
+function lancerExtrait(src) {
+  info("");
+  jouer(G.c, src, propositions, m => {
+    if (src === "yt" && G.c.mp3) { lancerExtrait("mp3"); return; }
+    info(m + " Vous pouvez lancer la musique à part, puis afficher les propositions.");
+  });
+}
+async function propositions() {
+  if (G?.phase !== "musique") return; clearTimeout(minuteur); arreter(); G.phase = "attente";
+  const c = G.c, ordre = melange([c.vrai, c.p1, c.p2, c.p3]); G.choix = ordre; G.bonne = ordre.indexOf(c.vrai); G.duree = regl.duree;
+  try { await partie(G.code).child("etat").set({ phase: "question", n: G.n, total: G.liste.length, choix: ordre, texte: c.texte || null, consigne: c.consigne || null, duree: G.duree, debut: MAINTENANT() }); }
+  catch (e) { G.phase = "musique"; return alerteReseau(e); }
+  G.phase = "question";
+  vue(`<div class="barre"><h2 style="margin:0">${esc(c.consigne || "La suite, c'est…")}</h2><strong class="pousse" id="nb" style="font-size:24px"></strong></div>
+    <div class="temps"><div style="animation:vide ${G.duree}s linear forwards"></div></div>${bulle(c.texte)}
+    <div class="choix">${ordre.map((t, i) => `<div class="ch k${i}"><i>${FORMES[i]}</i><span>${esc(t)}</span></div>`).join("")}</div>
+    <div class="barre bas">${plein}${principal("Arrêter le temps", resultat)}</div>`);
+  clearTimeout(minuteur); minuteur = setTimeout(resultat, G.duree * 1000 + 400);
+  maj();
+}
+function resultat() {
+  if (G.phase !== "question") return; clearTimeout(minuteur); G.phase = "resultat";
+  const reps = G.p.reponses?.[G.n] || {}, debut = G.p.etat?.debut || 0, compte = [0, 0, 0, 0];
+  for (const id of Object.keys(G.p.joueurs || {})) {
+    const r = reps[id], s = G.scores[id] || { pts: 0 }; let gain = 0;
+    if (r) { compte[r.c]++; if (r.c === G.bonne) { const t = Math.min(1, Math.max(0, (r.at - debut) / 1000 / G.duree)); gain = Math.round(1000 - 500 * t); } }
+    G.scores[id] = { pts: s.pts + gain, gain };
+  }
+  G.suivante = G.n + 1; memoriser();
+  partie(G.code).update({ scores: G.scores, etat: { phase: "resultat", n: G.n, total: G.liste.length, choix: G.choix, bonne: G.bonne } }).catch(alerteReseau);
+  const finie = G.suivante >= G.liste.length, pause = G.suivante % CLASSEMENT_TOUS_LES === 0;
+  vue(`<h2>${esc(G.c.titre || "La bonne réponse")}</h2>${bulle(G.c.texte, G.c.vrai, G.c.ref)}
+    <div class="choix">${G.choix.map((t, i) => `<div class="ch k${i} ${i === G.bonne ? "gagne" : "perdu"}"><i>${i === G.bonne ? "✓" : FORMES[i]}</i><span>${esc(t)}</span><b>${compte[i]}</b></div>`).join("")}</div>
+    <div class="barre bas">${plein}${principal(finie ? "Classement final" : pause ? "Voir le classement" : "Question suivante", finie ? fin : pause ? classement : question)}</div>`);
+}
+const lignes = () => classer(G.p.joueurs, G.scores).map((r, i) => `<div class="rang"><span>${i + 1}</span><span>${esc(r.nom)}</span><span>${r.pts}</span></div>`).join("");
+function classement() {
+  G.phase = "classement"; partie(G.code).child("etat").set({ phase: "classement", n: G.n, total: G.liste.length }).catch(alerteReseau);
+  vue(`<h2>Classement après ${G.suivante} questions</h2><div class="centre">${lignes()}</div><div class="barre bas">${plein}${principal("Question suivante", question)}</div>`);
+}
+async function fin() {
+  G.phase = "fin"; if (!G.p) G.p = (await partie(G.code).get()).val() || {};
+  partie(G.code).child("etat").set({ phase: "fin", n: G.liste.length, total: G.liste.length }).catch(alerteReseau);
+  vue(`<h2>Classement final</h2><div class="centre">${lignes()}</div><div class="barre bas">${plein}<button class="pousse" onclick="terminer()">Fermer la partie</button></div>`); G.action = null;
+}
+function terminer() {
+  if (!confirm("Fermer la partie pour tout le monde ?")) return;
+  clearTimeout(minuteur); refA?.off(); partie(G.code).remove().catch(alerteReseau); localStorage.removeItem("partie"); G = null; preparation();
+}
+
+/* Espace ou flèche droite = bouton principal (marche avec une télécommande de présentation) */
+addEventListener("keydown", e => {
+  if (!G?.action || !["Space", "ArrowRight", "PageDown"].includes(e.code) || e.repeat || $("#go")?.disabled) return;
+  e.preventDefault(); G.action();
+});
+addEventListener("beforeunload", e => { if (G && G.phase !== "fin") e.preventDefault(); });
+
+function route() {
+  if (location.hash === "#animateur") { refJ?.off(); if (!G) preparation(); }
+  else if (moi.code && db) suivre(moi.code);
+  else accueil();
+}
+addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
