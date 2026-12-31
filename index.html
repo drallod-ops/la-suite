@@ -87,6 +87,8 @@ legend{padding:0 8px;font-weight:800}
 .bulle:after{content:"";position:absolute;left:56px;bottom:-17px;width:34px;height:18px;background:inherit;clip-path:polygon(0 0,100% 0,12% 100%)}.tel .bulle:after,.sans-queue .bulle:after{display:none}
 .tel .bulle{font-size:18px;padding:14px 16px;margin:0 0 4px;border-radius:16px;font-weight:500}
 .bulle u{display:inline-block;min-width:3.2em;height:1.05em;vertical-align:-.2em;border-radius:.55em;background:var(--c1);text-decoration:none}
+.cite{font-size:clamp(19px,min(2.3vw,3.7vh),34px);padding:clamp(14px,2vw,26px) clamp(18px,3vw,40px)}.cite~.choix{gap:12px}.cite~.choix .ch{min-height:min(96px,11vh);padding:14px 22px;font-size:clamp(20px,2.1vw,34px)}
+.cite em{display:block;font:500 .72em/1.3 "Bricolage Grotesque",sans-serif;margin-bottom:.6em}.cite small{font-size:.68em;margin-top:.5em}
 .bulle mark{background:var(--c1);color:inherit;border-radius:.4em;padding:0 .25em}
 .bulle small{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:.55em;font-weight:500;margin-top:.7em}
 .compte{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--trait);max-width:700px}
@@ -147,6 +149,12 @@ function demander(titre, texte, boutons) {
   if (!d.open) d.showModal();
 }
 const TROU = "_____";
+/* Révélation d'une question : la question en petit, puis le verset, avec la réponse surlignée si elle y figure */
+const citation = c => {
+  const mot = c.vrai.replace(/^(Le |La |L'|Un |Une |Au |À |Des |De |Du )/, ""), i = c.cite.indexOf(mot);
+  const t = i < 0 ? esc(c.cite) : esc(c.cite.slice(0, i)) + `<mark>${esc(mot)}</mark>` + esc(c.cite.slice(i + mot.length));
+  return `<div class="bulle cite"><em>${esc(c.texte)}</em>${t}<small>${esc(c.ref)}</small></div>`;
+};
 const NIVEAUX = ["Tranquille", "Corsé", "Difficile", "Redoutable"];
 const bulle = (t, mot, ref) => t ? `<div class="bulle">${esc(t).replace(TROU, mot ? `<mark>${esc(mot)}</mark>` : "<u></u>")}${ref ? `<small>${esc(ref)}</small>` : ""}</div>` : "";
 
@@ -237,18 +245,22 @@ let chansons = lire("chansons", []);
 let regl = { source: "yt", duree: 20, mot: 8, ref: 4, quiz: 8, niveau: 1, ...lire("reglages", {}) };
 
 /* ---------- Tirage : on évite ce qui est déjà sorti aux parties précédentes ---------- */
+const LIVRES = ["Genèse", "Exode", "Josué", "Psaumes", "Proverbes", "Ésaïe", "Jérémie", "Matthieu", "Jean", "Actes", "Romains", "1 Corinthiens", "Hébreux", "Apocalypse"];
+const livre = ref => ref.replace(/ \d+\..*/, "").replace("Psaume", "Psaumes");
 const GENRES = {
   mot: { nom: "Versets à compléter", aide: "Un mot manque dans le verset", banque: VERSETS, cle: v => "m" + v[0],
     faire: ([ref, t, mot, pieges]) => ({ consigne: "Complétez le verset", texte: t.replace(new RegExp(`(?<![\\p{L}])${mot}(?![\\p{L}])`, "u"), TROU), vrai: mot, p: pieges, ref }) },
-  ref: { nom: "D'où vient ce verset ?", aide: "Retrouver la référence", banque: VERSETS, cle: v => "r" + v[0],
-    faire: ([ref, t, , , pieges]) => ({ consigne: "D'où vient ce verset ?", texte: t, vrai: ref, p: pieges, ref }) },
+  ref: { nom: "D'où vient ce verset ?", aide: "Retrouver le livre, puis la référence exacte", banque: VERSETS, cle: v => "r" + v[0],
+    niv: v => CELEBRES.includes(v[0]) ? 1 : Math.max(2, v[v.length - 1]),
+    /* Niveau 1 : verset célèbre, et on demande seulement le livre */
+    faire: ([ref, t, , , pieges]) => CELEBRES.includes(ref) ? { consigne: "Dans quel livre est ce verset ?", texte: t, vrai: livre(ref), p: melange(LIVRES.filter(l => l !== livre(ref) && !(ref === "Genèse 2.24" && /Matthieu|Corinthiens/.test(l)))).slice(0, 3), ref } : ({ consigne: "D'où vient ce verset ?", texte: t, vrai: ref, p: pieges, ref }) },
   quiz: { nom: "Questions sur la Bible", aide: "Personnages, récits, chiffres", banque: QUIZ, cle: v => "q" + v[0],
-    faire: ([q, vrai, pieges, ref]) => ({ consigne: "Question", texte: q, vrai, p: pieges, ref }) }
+    faire: ([q, vrai, pieges, ref, cite]) => ({ consigne: "Question", texte: q, vrai, p: pieges, ref, cite }) }
 };
 /* Le déroulé fixe l'ordre des genres ; la question elle-même est piochée au dernier moment, au niveau du groupe */
 const tirer = () => melange([...Object.keys(GENRES).flatMap(g => Array.from({ length: regl[g] }, () => ({ g }))), ...chansons.filter(prete)]);
 function piocher(g, niveau) {
-  const { banque, cle, faire } = GENRES[g], niv = v => v[v.length - 1], vus = lire("vus", []);
+  const { banque, cle, faire, niv = v => v[v.length - 1] } = GENRES[g], vus = lire("vus", []);
   const libres = banque.filter(v => !G.sortis.includes(v[0]));
   const ordre = [1, 2, 3, 4].sort((x, y) => Math.abs(x - niveau) - Math.abs(y - niveau) || y - x);
   let choix = [];
@@ -515,7 +527,7 @@ function resultat() {
   G.suivante = G.n + 1; if (G.suivante % CLASSEMENT_TOUS_LES === 0) bilanNiveau(); memoriser();
   partie(G.code).update({ scores: G.scores, etat: { phase: "resultat", n: G.n, total: G.liste.length, choix: G.choix, bonne: G.bonne } }).catch(alerteReseau);
   const finie = G.suivante >= G.liste.length, pause = G.suivante % CLASSEMENT_TOUS_LES === 0;
-  vue(`<div class="barre"><h2 style="margin:0">${esc(G.c.titre || "La bonne réponse")}</h2>${btnQuitter}</div>${bulle(G.c.texte, G.c.vrai, G.c.ref)}
+  vue(`<div class="barre"><h2 style="margin:0">${esc(G.c.titre || "La bonne réponse")}</h2>${btnQuitter}</div>${G.c.cite ? citation(G.c) : bulle(G.c.texte, G.c.vrai, G.c.ref)}
     <div class="choix">${G.choix.map((t, i) => `<div class="ch k${i} ${i === G.bonne ? "gagne" : "perdu"}"><i>${i === G.bonne ? "✓" : FORMES[i]}</i><span>${esc(t)}</span><b>${compte[i]}</b></div>`).join("")}</div>
     <div class="barre bas">${plein}${principal(finie ? "Classement final" : pause ? "Voir le classement" : "Question suivante", finie ? fin : pause ? classement : question)}</div>`);
 }
